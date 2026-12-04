@@ -38,7 +38,21 @@ export const useSurveyStore = defineStore('survey', () => {
     const response = await api.delete(`/surveys/${id}`);
     return response.data;
   }
+  
+  async function submitResponse(surveyId: number, answers: any[]) {
+    const response = await api.post(`/surveys/${surveyId}/respond`, {
+      answers,
+      respondentId: localStorage.getItem('respondentId')
+    });
 
+    return response;
+  }
+  
+  async function fetchResults(surveyId: number) {
+    const response = await api.get(`/surveys/${surveyId}/results`);
+    return response.data;
+  }
+  
   return {
     surveys,
     currentSurvey,
@@ -48,5 +62,7 @@ export const useSurveyStore = defineStore('survey', () => {
     fetchSurveyByLink,
     updateSurvey,
     deleteSurvey,
+    submitResponse,
+    fetchResults
   };
 });
